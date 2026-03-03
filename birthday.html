@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dua's Birthday Magic ❤️</title>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #0a0205;
+            --rose-gold: #e5b3a3;
+            --soft-pink: #ff85a1;
+            --glass: rgba(255, 255, 255, 0.08);
+            --rameel-accent: #a3e5d3; /* Cool teal accent for Rameel */
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating Hearts Layer */
+        #heartContainer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(255, 133, 161, 0.15) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--rose-gold);
+            letter-spacing: 12px;
+            margin: 0;
+            text-shadow: 0 0 30px rgba(229, 179, 163, 0.3);
+        }
+
+        .hero p {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-top: 20px;
+        }
+
+        /* Container & Grid */
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Premium Card Style */
+        .gift-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--rose-gold);
+            box-shadow: 0 15px 35px rgba(255, 133, 161, 0.2);
+        }
+
+        .gift-card img, .gift-card video {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* SPECIAL RAMEEL CARD STYLE */
+        .rameel-card {
+            border: 2px solid var(--rameel-accent) !important;
+            background: rgba(163, 229, 211, 0.05);
+        }
+
+        .rameel-card.rotate-left { transform: rotate(-3deg); }
+        .rameel-card.rotate-right { transform: rotate(3deg); }
+
+        .rameel-card:hover {
+            transform: translateY(-10px) rotate(0deg) !important;
+            box-shadow: 0 15px 35px rgba(163, 229, 211, 0.3);
+        }
+
+        .note-area {
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .note-area h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--rose-gold);
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .note-area p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Music Toggle */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--glass);
+            border: 1px solid var(--rose-gold);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Footer Message */
+        .finale {
+            text-align: center;
+            padding: 150px 20px;
+            background: linear-gradient(to top, rgba(255, 133, 161, 0.05), transparent);
+        }
+
+        .finale h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--rose-gold);
+        }
+
+    </style>
+</head>
+<body onclick="launchConfetti()">
+
+    <div id="heartContainer"></div>
+
+    <div class="music-btn" onclick="toggleMusic()">
+        <span id="musicStatus" style="font-size: 1.5rem;">🎵</span>
+        <audio id="bdaySong" loop>
+            <source src="your-song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section class="hero">
+        <h1 data-aos="fade-down">D U A</h1>
+        <p data-aos="fade-up" data-aos-delay="400">The most beautiful soul born on 6th March ✨</p>
+    </section>
+
+    <div class="content-wrapper">
+        <div class="gallery-grid">
+            
+            <div class="gift-card rameel-card rotate-left" data-aos="flip-left">
+                <img src="./r1.jpeg" alt="Rameel">
+                <div class="note-area">
+                    <h3 style="color: var(--rameel-accent);">Rameel's Surprise 🎁</h3>
+                    <p>"This small digital world is my way of saying Happy Birthday, Dua! Scroll down for all the love."</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./12.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Graceful</h3>
+                    <p>You define beauty in every single click.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./6.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Golden Glow</h3>
+                    <p>That smile is my favorite therapy.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <video autoplay muted loop playsinline>
+                    <source src="./11.mp4" type="video/mp4">
+                </video>
+                <div class="note-area">
+                    <h3>Pure Elegance 🎞️</h3>
+                    <p>Some moments are too beautiful to be just a photo.</p>
+                </div>
+            </div>
+
+            <div class="gift-card rameel-card rotate-right" data-aos="flip-right">
+                <img src="./r2.jpeg" alt="Rameel">
+                <div class="note-area">
+                    <h3 style="color: var(--rameel-accent);">Blessings from Rameel 🙏</h3>
+                    <p>"May this year bring you as much happiness as you've brought into my life. Always keep shining!"</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./1122.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Stunning</h3>
+                    <p>Always shining brighter than the stars.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./15.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Queen Vibes</h3>
+                    <p>Rule the world today, it's your day!</p>
+                </div>
+            </div>
+
+             <div class="gift-card" data-aos="fade-up">
+                <img src="./2.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Radiant</h3>
+                    <p>6th March became special because of you.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./4.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Infinite Love</h3>
+                    <p>To many more years of these smiles.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <video autoplay muted loop playsinline>
+                    <source src="./22.mp4" type="video/mp4">
+                </video>
+                <div class="note-area">
+                    <h3>A Million Memories 🎬</h3>
+                    <p>Every second spent with you is a gift.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./WhatsApp Image 2026-03-03 at 11.35.52 PM.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Timeless Beauty</h3>
+                    <p>Another chapter begins, full of love.</p>
+                </div>
+            </div>
+
+            <div class="gift-card" data-aos="fade-up">
+                <img src="./112.jpeg" alt="Dua">
+                <div class="note-area">
+                    <h3>Forever Young</h3>
+                    <p>May that sparkle in your eye never fade.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+   <section class="finale" data-aos="zoom-in">
+    <div style="background: var(--glass); padding: 40px; border-radius: 30px; border: 1px solid var(--rose-gold); max-width: 800px; margin: 0 auto;">
+        <h2>Dearest Dua, ❤️</h2>
+        <p style="font-size: 1.2rem; line-height: 1.8; color: #fff; font-style: italic;">
+           "Dearest Dua,
+
+Aaj ka din mere liye kisi festival se kam nahi, kyunke 6th March woh din hai jab is duniya ko tum jaisa pyaara aur nayab insaan mila.
+
+Tumhari hansi meri sabse bari kamyabi hai, aur tumhari khushi meri pehli priority. Ye chota sa digital tohfa sirf aik trailer hai us respect aur mohabbat ka jo mere dil mein tumhare liye hai. Main chahta hoon ke jab bhi tum ye link kholo, tumhare chehre par wahi smile aaye jo poori duniya ko roshan kar deti hai.
+
+Allah tumhe har woh khushi de jiski tum ne tamanna ki hai, aur tumhari life ka har agla saal guzre huwe saal se behtar ho. Hamesha aise hi chamakti raho, kyunke tum jaisa koi aur nahi!
+
+Happy Birthday, Dua! ❤️
+(With love, Rameel)"
+        </p>
+        <h3 style="color: var(--rameel-accent); font-family: 'Dancing Script'; font-size: 2.5rem;">- Rameel</h3>
+    </div>
+</section>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Confetti
+        window.onload = () => {
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: ['#e5b3a3', '#ff85a1', '#ffffff'] });
+        };
+
+        function launchConfetti() {
+            confetti({ particleCount: 60, spread: 60, origin: { y: 0.8 } });
+        }
+
+        // Music
+        let playing = false;
+        function toggleMusic() {
+            const audio = document.getElementById('bdaySong');
+            if(playing) {
+                audio.pause();
+                document.getElementById('musicStatus').innerText = '🎵';
+            } else {
+                audio.play();
+                document.getElementById('musicStatus').innerText = '⏸️';
+            }
+            playing = !playing;
+        }
+
+        // Hearts Animation
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-20px';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            heart.style.color = 'rgba(229, 179, 163, 0.2)';
+            heart.style.transition = 'transform 6s linear, opacity 6s linear';
+            document.getElementById('heartContainer').appendChild(heart);
+            setTimeout(() => {
+                heart.style.transform = 'translateY(-110vh) rotate(360deg)';
+                heart.style.opacity = '0';
+            }, 100);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+    </script>
+</body>
+</html>
